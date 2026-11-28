@@ -1,0 +1,15 @@
+/* ==========================================================================
+   OCEAN WATCH — Master Stylesheet Entry
+   Modular, handcrafted CSS architecture:
+     1. tokens.css      — Bathymetric Atlas palette, fluid type & motion scale
+     2. base.css        — Reset, typography primitives, a11y & scroll reveals
+     3. layout.css      — Adaptive header, reading depth bar, mastheads & footer
+     4. components.css  — Buttons, filters, mobile card-tables, charts & drawers
+     5. pages.css       — Hero, depth explorer, marine spreads, research & about
+   ========================================================================== */
+
+@import './tokens.css';
+@import './base.css';
+@import './layout.css';
+@import './components.css';
+@import './pages.css';
