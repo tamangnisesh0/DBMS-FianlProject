@@ -38,7 +38,15 @@ jobs:
         run: npm ci
 
       - name: Build frontend
-        run: npm run build
+        env:
+          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL || secrets.VITE_API_BASE_URL }}
+        run: |
+          if [ -n "${VITE_API_BASE_URL}" ]; then
+            echo "Building frontend with configured VITE_API_BASE_URL."
+          else
+            echo "::warning::VITE_API_BASE_URL is not set in GitHub Actions variables/secrets; live API calls will remain offline until configured."
+          fi
+          npm run build
 
       - name: Verify build output and print dist contents
         run: |

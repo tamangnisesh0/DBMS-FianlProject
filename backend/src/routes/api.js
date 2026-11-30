@@ -12,11 +12,13 @@ const router = express.Router();
 // Database & API health check
 router.get('/health', async (req, res, next) => {
   try {
-    await testConnection();
+    const startedAt = Date.now();
+    const check = await testConnection();
     res.json({
       success: true,
       status: 'connected',
-      database: process.env.DB_NAME || 'ocean_plastic_db',
+      database: check.database,
+      latency_ms: Date.now() - startedAt,
       timestamp: new Date().toISOString(),
     });
   } catch (err) {

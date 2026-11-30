@@ -1,10 +1,20 @@
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/$/, '');
+function resolveApiBaseUrl() {
+  const raw = (import.meta.env.VITE_API_BASE_URL || '').trim();
+  if (!raw) {
+    return '/api';
+  }
+  const cleaned = raw.replace(/\/+$/, '');
+  return cleaned.endsWith('/api') ? cleaned : `${cleaned}/api`;
+}
+
+const API_BASE_URL = resolveApiBaseUrl();
+const IS_PRODUCTION_UNCONFIGURED = import.meta.env.PROD && !(import.meta.env.VITE_API_BASE_URL || '').trim();
 
 const responseCache = new Map();
 const inFlightRequests = new Map();
 const CACHE_TTL_MS = 180_000; // 3 minutes in-memory + sessionStorage warm cache
 const SESSION_PREFIX = 'ow_cache_v2:';
-const REQUEST_TIMEOUT_MS = 10_000;
+const REQUEST_TIMEOUT_MS = 15_000;
 const MAX_RETRIES = 2;
 
 function readSessionCache(url) {
@@ -72,6 +82,11 @@ async function fetchWithTimeoutAndRetry(url, externalSignal) {
       try {
         payload = await response.json();
       } catch {
+        if (IS_PRODUCTION_UNCONFIGURED) {
+          throw new Error(
+            'The online Ocean Watch API is not configured yet. Set VITE_API_BASE_URL to your Railway backend URL in GitHub Actions and redeploy.'
+          );
+        }
         throw new Error(`Unexpected response from server (HTTP ${response.status}).`);
       }
 
@@ -102,10 +117,16 @@ async function fetchWithTimeoutAndRetry(url, externalSignal) {
     }
   }
 
+  const fallbackMessage = IS_PRODUCTION_UNCONFIGURED
+    ? 'The online Ocean Watch API is not configured yet. Set VITE_API_BASE_URL to your Railway backend URL in GitHub Actions and redeploy.'
+    : import.meta.env.PROD
+    ? 'Unable to reach the Ocean Watch online API server. The cloud backend or MySQL database may be waking up or temporarily unavailable—please retry shortly.'
+    : 'Unable to reach the Ocean Watch API server. Ensure the Node.js backend is running on http://localhost:5000 and MySQL 8.0 is online.';
+
   throw new Error(
     lastError?.message && lastError.message !== 'Failed to fetch'
       ? lastError.message
-      : 'Unable to reach the Ocean Watch API server. Ensure the Node.js backend is running on http://localhost:5000 and MySQL 8.0 is online.'
+      : fallbackMessage
   );
 }
 
