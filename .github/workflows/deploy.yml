@@ -40,6 +40,41 @@ jobs:
       - name: Build frontend
         run: npm run build
 
+      - name: Verify build output and print dist contents
+        run: |
+          set -euo pipefail
+          echo "=== Contents of frontend/dist (root of Pages artifact) ==="
+          find dist -maxdepth 3 -ls
+
+          if [ ! -f "dist/index.html" ]; then
+            echo "::error::Build verification failed: frontend/dist/index.html is missing"
+            exit 1
+          fi
+
+          if [ ! -f "dist/404.html" ]; then
+            echo "::error::Build verification failed: frontend/dist/404.html is missing"
+            exit 1
+          fi
+
+          if ! grep -q "<title>OCEAN WATCH — Understanding What Lies Beneath</title>" dist/index.html; then
+            echo "::error::Build verification failed: frontend/dist/index.html does not contain expected OceanWatch title"
+            exit 1
+          fi
+
+          JS_COUNT=$(find dist/assets -type f -name '*.js' | wc -l)
+          CSS_COUNT=$(find dist/assets -type f -name '*.css' | wc -l)
+          IMG_COUNT=$(find dist/images -type f | wc -l)
+
+          echo "Verified index.html is at root of ./frontend/dist"
+          echo "Compiled JS bundles: ${JS_COUNT}"
+          echo "Compiled CSS bundles: ${CSS_COUNT}"
+          echo "Images: ${IMG_COUNT}"
+
+          if [ "${JS_COUNT}" -eq 0 ] || [ "${CSS_COUNT}" -eq 0 ] || [ "${IMG_COUNT}" -eq 0 ]; then
+            echo "::error::Build verification failed: missing compiled JS, CSS, or images in frontend/dist"
+            exit 1
+          fi
+
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -55,3 +90,23 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Verify published homepage HTML
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          echo "Verifying live site at ${PAGE_URL}"
+          for attempt in 1 2 3 4 5; do
+            BODY=$(curl -fsSL -H "Cache-Control: no-cache" "${PAGE_URL}?cb=$(date +%s)")
+            if echo "${BODY}" | grep -q "<title>OCEAN WATCH — Understanding What Lies Beneath</title>" \
+              && echo "${BODY}" | grep -q '<div id="root"></div>' \
+              && ! echo "${BODY}" | grep -q "Cinematic Underwater Marine Research Website"; then
+              echo "Verified published homepage serves OceanWatch React app and not README.md."
+              exit 0
+            fi
+            echo "Attempt ${attempt}: waiting for GitHub Pages edge propagation..."
+            sleep 5
+          done
+          echo "::error::Published homepage verification failed"
+          exit 1
