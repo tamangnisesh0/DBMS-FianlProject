@@ -66,9 +66,10 @@ export function resolveDoi(doi) {
  * strictly labeled as external context from the cited publication.
  */
 export function getCreatureEditorialContext(findingId) {
+  const base = import.meta.env.BASE_URL;
   const map = {
     1: {
-      image: '/images/creature-1.jpg',
+      image: `${base}images/creature-1.jpg`,
       alt: 'Deep-sea amphipod Eurythenes plasticus illuminated against dark abyssal water',
       discoveryTitle: 'Eurythenes plasticus & PET Fibres',
       citedDepthContext: 'Hadal · 6,010–6,949 m (Cited study)',
@@ -77,7 +78,7 @@ export function getCreatureEditorialContext(findingId) {
       literatureSource: 'Context attributed to Weston et al. (2020), Zootaxa',
     },
     2: {
-      image: '/images/creature-2.jpg',
+      image: `${base}images/creature-2.jpg`,
       alt: 'Hadal amphipods hovering over fine dark deep-sea trench sediment',
       discoveryTitle: 'Hadal Amphipods & Trench Ingestion',
       citedDepthContext: 'Hadal · 7,000–10,890 m (Cited study)',
@@ -86,7 +87,7 @@ export function getCreatureEditorialContext(findingId) {
       literatureSource: 'Context attributed to Jamieson et al. (2019), Royal Society Open Science',
     },
     3: {
-      image: '/images/creature-3.jpg',
+      image: `${base}images/creature-3.jpg`,
       alt: 'Deep-water Norway lobster and blue-and-red shrimp on bathyal seafloor sediment',
       discoveryTitle: 'Microplastics in Deep-Water Crustaceans',
       citedDepthContext: 'Bathyal · Continental Slope (Cited study)',
@@ -95,7 +96,7 @@ export function getCreatureEditorialContext(findingId) {
       literatureSource: 'Context attributed to Cau et al. (2019), Environmental Pollution',
     },
     4: {
-      image: '/images/creature-4.jpg',
+      image: `${base}images/creature-4.jpg`,
       alt: 'Deep-sea benthic filter feeders and seafloor communities illuminated by ROV lights',
       discoveryTitle: 'Deep-Current Seafloor Hotspots',
       citedDepthContext: 'Bathyal / Abyssal Drift (Cited study)',
@@ -107,7 +108,7 @@ export function getCreatureEditorialContext(findingId) {
 
   return (
     map[findingId] || {
-      image: '/images/ocean-surface.jpg',
+      image: `${base}images/ocean-surface.jpg`,
       alt: 'Deep marine research environment',
       discoveryTitle: 'Deep-Sea Biological Record',
       citedDepthContext: 'Deep Marine Habitat',

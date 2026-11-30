@@ -277,7 +277,7 @@ export default function HomePage() {
       <section className="ow-hero" aria-label="Ocean Watch Introduction">
         <div className="ow-hero-media-bg" aria-hidden="true">
           <img
-            src="/images/hero-diver.jpg"
+            src={`${import.meta.env.BASE_URL}images/hero-diver.jpg`}
             alt=""
             width="1920"
             height="1080"
@@ -353,7 +353,7 @@ export default function HomePage() {
             <div className="ow-hero-spot-media">
               <img
                 key={featuredSpotCtx ? featuredSpotCtx.image : 'default'}
-                src={featuredSpotCtx ? featuredSpotCtx.image : '/images/creature-1.jpg'}
+                src={featuredSpotCtx ? featuredSpotCtx.image : `${import.meta.env.BASE_URL}images/creature-1.jpg`}
                 alt={featuredSpotCtx ? featuredSpotCtx.alt : 'Deep-sea marine research specimen'}
                 width="640"
                 height="360"
@@ -510,7 +510,7 @@ export default function HomePage() {
             <div className="ow-visual-feature">
               <div className="ow-visual-feature-media">
                 <img
-                  src="/images/hero-aerial-ocean.jpg"
+                  src={`${import.meta.env.BASE_URL}images/hero-aerial-ocean.jpg`}
                   alt="Aerial view of open ocean swells"
                   width="1600"
                   height="900"
@@ -970,7 +970,7 @@ export default function HomePage() {
          ==================================================================== */}
       <section className="ow-cta-band" aria-label="Explore Ocean Watch Research">
         <img
-          src="/images/cta-ocean.jpg"
+          src={`${import.meta.env.BASE_URL}images/cta-ocean.jpg`}
           alt=""
           className="ow-cta-bg"
           width="1920"

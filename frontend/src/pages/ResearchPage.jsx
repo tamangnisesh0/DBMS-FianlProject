@@ -109,7 +109,7 @@ export default function ResearchPage() {
       {/* Editorial Masthead */}
       <section className="ow-page-masthead">
         <img
-          src="/images/cta-ocean.jpg"
+          src={`${import.meta.env.BASE_URL}images/cta-ocean.jpg`}
           alt=""
           className="ow-masthead-bg"
           width="1920"

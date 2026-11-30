@@ -268,7 +268,7 @@ export default function OceanIssuesPage() {
       {/* Editorial Masthead */}
       <section className="ow-page-masthead">
         <img
-          src="/images/ocean-surface.jpg"
+          src={`${import.meta.env.BASE_URL}images/ocean-surface.jpg`}
           alt=""
           className="ow-masthead-bg"
           width="1920"
@@ -654,7 +654,14 @@ export default function OceanIssuesPage() {
                           <td
                             data-label="Period"
                             className="ow-mono"
-                            style={{ whiteSpace: 'nowrap', fontSize: '0.76rem', maxWidth: '132px', overflowWrap: 'anywhere' }}
+                            style={{
+                              fontSize: '0.73rem',
+                              lineHeight: 1.4,
+                              minWidth: '102px',
+                              maxWidth: '142px',
+                              whiteSpace: 'normal',
+                              overflowWrap: 'break-word',
+                            }}
                           >
                             {row.period}
                           </td>

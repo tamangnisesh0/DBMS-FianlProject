@@ -58,7 +58,7 @@ export default function DeepSeaCreaturesPage() {
       <section className="subpage-hero">
         <div
           className="subpage-hero-bg"
-          style={{ backgroundImage: "url('/images/creature-1.jpg')" }}
+          style={{ backgroundImage: `url('${import.meta.env.BASE_URL}images/creature-1.jpg')` }}
           aria-hidden="true"
         />
         <div className="subpage-hero-scrim" aria-hidden="true" />

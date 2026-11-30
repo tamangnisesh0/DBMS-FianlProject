@@ -118,7 +118,7 @@ export default function PollutionResearchPage() {
       <section className="subpage-hero">
         <div
           className="subpage-hero-bg"
-          style={{ backgroundImage: "url('/images/hero-ocean.jpg')" }}
+          style={{ backgroundImage: `url('${import.meta.env.BASE_URL}images/hero-ocean.jpg')` }}
           aria-hidden="true"
         />
         <div className="subpage-hero-scrim" aria-hidden="true" />

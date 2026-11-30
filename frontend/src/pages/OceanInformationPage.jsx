@@ -45,7 +45,7 @@ export default function OceanInformationPage() {
       <section className="subpage-hero">
         <div
           className="subpage-hero-bg"
-          style={{ backgroundImage: "url('/images/ocean-surface.jpg')" }}
+          style={{ backgroundImage: `url('${import.meta.env.BASE_URL}images/ocean-surface.jpg')` }}
           aria-hidden="true"
         />
         <div className="subpage-hero-scrim" aria-hidden="true" />

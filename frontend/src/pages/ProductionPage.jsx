@@ -146,7 +146,7 @@ export default function ProductionPage() {
       {/* Editorial Masthead */}
       <section className="ow-page-masthead">
         <img
-          src="/images/hero-aerial-ocean.jpg"
+          src={`${import.meta.env.BASE_URL}images/hero-aerial-ocean.jpg`}
           alt=""
           className="ow-masthead-bg"
           width="1920"

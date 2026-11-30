@@ -142,7 +142,7 @@ export default function AboutPage() {
       {/* Editorial Masthead */}
       <section className="ow-page-masthead">
         <img
-          src="/images/ocean-surface.jpg"
+          src={`${import.meta.env.BASE_URL}images/ocean-surface.jpg`}
           alt=""
           className="ow-masthead-bg"
           width="1920"

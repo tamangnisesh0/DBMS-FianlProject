@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
+  base: '/DBMS-FianlProject/',
   plugins: [react()],
   server: {
     host: true, // Bind both IPv4 (127.0.0.1) and IPv6 (::1) reliably on Windows
